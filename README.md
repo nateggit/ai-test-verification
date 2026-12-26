@@ -8,10 +8,10 @@ The app under test is a small loan application for Ecureil Pay, an invented comp
 
 ## What works today
 - **One page:** a loan application form with a name, an income, and an amount. Submitting it shows a reference number.
-- **One test:** a Playwright test in TypeScript submits the form in Chromium and checks the confirmation.
+- **One test:** a Playwright test in TypeScript submits the form in Chromium, then checks the confirmation and the saved record.
 - **One CI check:** GitHub Actions runs `npm run verify` (type check, lint, and the test) on every push and pull request.
 
-Claude Code, an AI agent, wrote the app, the test, and the workflow under my direction.
+Claude Code, an AI agent, wrote the app, the test, and the workflow under my direction. [MISSES.md](MISSES.md) logs what the agent got wrong and how it was caught.
 
 ## Planned, not done
 Six gates that an AI-written test must pass before it merges. None of them exist yet. Details are in [GATES.md](GATES.md).
@@ -19,9 +19,9 @@ Six gates that an AI-written test must pass before it merges. None of them exist
 | # | Gate | Passes when | Status |
 |---|---|---|---|
 | 1 | Stable | The test gives the same result 100 times in a row, with retries off. | Planned |
-| 2 | Catches the bug | The test fails when its planted bug is switched on. | Planned |
+| 2 | Catches the bug | The test passes on the good app and fails when its planted bug is switched on. | Planned |
 | 3 | Coverage holds | Code coverage is not lower than on `main`. | Planned |
-| 4 | Traceable | The test names a requirement in [SPEC.md](SPEC.md). | Planned |
+| 4 | Traceable | Every test names a requirement in SPEC.md, and every requirement in the slice has a test. | Planned |
 | 5 | Not slower | No API call is more than 3% slower than on `main`. Report only at first. | Planned |
 | 6 | Human sign-off | I have read the change and merged it myself. | Planned |
 
