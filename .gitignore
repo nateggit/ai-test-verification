@@ -6,3 +6,4 @@ playwright-report/
 coverage/
 .claude/settings.local.json
 CLAUDE.local.md
+data/
