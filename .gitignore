@@ -7,3 +7,4 @@ coverage/
 .claude/settings.local.json
 CLAUDE.local.md
 data/
+.DS_Store

@@ -2,7 +2,10 @@
 
 Tests written by AI agents, verified by gates i define.
 
-This is an early version. The gates are planned, not built.
+**Status:**
+- Only REQ-1 is built: a customer can submit an application.
+- REQ-2 to REQ-7 are planned. They are listed in [SPEC.md](SPEC.md).
+- None of the six gates is built or enforced yet.
 
 The app under test is a small loan application for Ecureil Pay, an invented company. All names and data are invented.
 
@@ -14,7 +17,7 @@ The app under test is a small loan application for Ecureil Pay, an invented comp
 Claude Code, an AI agent, wrote the app, the test, and the workflow under my direction. [MISSES.md](MISSES.md) logs what the agent got wrong and how it was caught.
 
 ## Planned, not done
-Six gates that an AI-written test must pass before it merges. None of them exist yet. Details are in [GATES.md](GATES.md).
+Six gates that an AI-written test must pass before it merges. None of them is built or enforced yet. Details are in [GATES.md](GATES.md).
 
 | # | Gate | Passes when | Status |
 |---|---|---|---|
