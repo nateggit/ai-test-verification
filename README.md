@@ -1,6 +1,6 @@
 # ai-test-verification
 
-Tests written by AI agents, verified by gates i define.
+Tests written by AI agents, verified by gates I define.
 
 **Status:**
 - Only REQ-1 is built: a customer can submit an application.
