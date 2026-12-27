@@ -19,6 +19,8 @@ Show an engineering manager, in about five minutes, that AI agents can write tes
 - REQ-3: The decision is approved, declined, or needs review, from a written rule.
 - REQ-4: Submitting the same application twice creates one record.
 - REQ-5: One customer can never see another customer's application.
+- REQ-6 (draft): An in-flight application from an older version can be completed on the current version, or is updated by a script. It never gets stuck.
+- REQ-7 (draft): Every customer action is recorded as an event, so one customer's history can be read from start to finish.
 
 Each requirement gets one planted bug, off by default.
 
@@ -40,4 +42,14 @@ Each requirement gets one planted bug, off by default.
 ## Open decisions
 - [ ] Nate: is Ecureil Pay's loan app the right thing to test?
 - [ ] Nate: REQ-2 needs a definition of "invalid" for each field before the slice that builds it starts.
+  Accepted today with no rule:
+  - negative numbers
+  - zero
+  - decimals
+  - very large numbers
+  - a 5,000-character name
+  - duplicate fields
+  - a non-form content type
 - [ ] Nate: REQ-3 needs the decision rule written out before the slice that builds it starts.
+- [ ] Nate: which slice builds REQ-6, and which slice builds REQ-7?
+- [ ] Nate: what happens when the log file is corrupted?

@@ -1,5 +1,5 @@
 # Commands
-- Fast check: `npm run verify` (typecheck and lint). It also runs when you try to finish.
+- Fast check: `npm run verify` (typecheck, lint, and tests). It also runs when you try to finish.
 - One test file: `npx playwright test path/to/file.spec.ts`
 - Stability check: `npx playwright test path/to/file.spec.ts --repeat-each=100 --workers=1 --retries=0`
 
