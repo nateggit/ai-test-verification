@@ -2,6 +2,8 @@
 - Fast check: `npm run verify` (typecheck, lint, and tests). It also runs when you try to finish.
 - One test file: `npx playwright test path/to/file.spec.ts`
 - Stability check: `npx playwright test path/to/file.spec.ts --repeat-each=100 --workers=1 --retries=0`
+- Gate 1, stable: `npm run gate:stable`
+- Gate 2, catches the bug: `npm run gate:catches-bug`
 
 # How we work
 - SPEC.md says what to build. GATES.md says what can merge. Read both before you start a slice.
