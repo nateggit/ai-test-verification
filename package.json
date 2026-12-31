@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test": "playwright test",
+    "gate:stable": "node gates/stable.ts",
+    "gate:catches-bug": "node gates/catches-bug.ts",
     "verify": "npm run typecheck && npm run lint && npm run test"
   },
   "devDependencies": {

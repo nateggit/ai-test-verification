@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readApplication, saveApplication } from './applications.ts';
 import { confirmationPage, formPage, notSubmittedPage } from './page.ts';
+import { activeBug } from './planted-bugs.ts';
 
 const PORT = Number(process.env['PORT'] ?? 3100);
 const LOG_FILE = process.env['APPLICATIONS_LOG'] ?? 'data/applications.jsonl';
@@ -57,4 +58,6 @@ const server = createServer((request, response) => {
 // Local only: not reachable from other machines.
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Ecureil Pay is running at http://127.0.0.1:${String(PORT)}`);
+  // Said here only, never on the page, where a test could see it.
+  if (activeBug) console.log(`PLANTED BUG IS ON: ${activeBug.id}`);
 });

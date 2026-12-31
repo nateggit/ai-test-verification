@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { bugIsOn } from './planted-bugs.ts';
 
 export interface Application {
   name: string;
@@ -34,12 +35,15 @@ export function readApplication(fields: URLSearchParams): Application | null {
 // Adds one line to the log and returns the new reference number.
 export async function saveApplication(logFile: string, application: Application): Promise<string> {
   const reference = newReference();
+  const saved = bugIsOn('REQ-1-income-and-amount-swapped')
+    ? { ...application, income: application.amount, amount: application.income }
+    : application;
   const event = {
     event: 'application_submitted',
     schemaVersion: SCHEMA_VERSION,
     at: new Date().toISOString(),
     reference,
-    application,
+    application: saved,
   };
   await mkdir(path.dirname(logFile), { recursive: true });
   await appendFile(logFile, `${JSON.stringify(event)}\n`);

@@ -9,7 +9,7 @@ interface SavedRecord {
   application: { name: string; income: number; amount: number };
 }
 
-test('REQ-1: a customer can submit an application and gets a reference number', async ({ page }) => {
+test('REQ-1: a customer can submit an application and gets a reference number', { tag: '@REQ-1' }, async ({ page }) => {
   await page.goto('/');
 
   await page.getByTestId('name').fill('Hazel Oakes');
