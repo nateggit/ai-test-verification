@@ -1,6 +1,6 @@
 # Spec
 
-Slice 1 approved by Nate on 2026-12-26. Slices 2 to 6 remain draft.
+Slices 1 and 2 approved by Nate (slice 1 on 2026-12-26, slice 2 on 2026-12-31). Slices 3 to 6 remain draft.
 
 ## Goal
 Show an engineering manager, in about five minutes, that AI agents can write tests safely when the gates around them are good.
@@ -22,7 +22,7 @@ Show an engineering manager, in about five minutes, that AI agents can write tes
 - REQ-6 (draft): An in-flight application from an older version can be completed on the current version, or is updated by a script. It never gets stuck.
 - REQ-7 (draft): Every customer action is recorded as an event, so one customer's history can be read from start to finish.
 
-Each requirement gets one planted bug, off by default.
+Each requirement gets at least one planted bug, off by default.
 
 ## Out of scope for version 1
 - An LLM inside the app, real credit data, real logins, a database server, and mobile.

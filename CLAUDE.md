@@ -19,3 +19,4 @@
 # This repo is public
 - Everything here is invented: app, data, and names. Nothing comes from a past employer.
 - No keys or personal data in any file or commit message.
+- Nate writes every file under .github/workflows by hand. You may explain and review those files, but never create or edit them.
