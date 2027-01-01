@@ -23,12 +23,14 @@ function checkRun({ errors, appStopped, appErrors }: Outcome): boolean {
   return errors.length === 0 && !appStopped && appErrors === '';
 }
 
-function checkAllPass(runs: TestRun[], why: string): void {
+function checkAllPass({ runs, exitCode }: Outcome, why: string): void {
   if (runs.length === 0) report('no test ran.');
   for (const run of runs) {
     if (run.status === 'passed' && run.outcome === 'expected') console.log(`  passed: ${run.id}`);
     else report(`${why} (${describeResult(run)}): ${run.id}\n${run.error}`);
   }
+  // A second opinion, in case Playwright saw a problem that the results above do not show.
+  if (exitCode !== 0) report(`Playwright exited with ${String(exitCode)}, not 0.`);
 }
 
 // The requirement a test belongs to, or null when its tag and title do not agree on one.
@@ -46,7 +48,7 @@ function requirementOf({ id, title, tags }: TestRun): string | null {
 console.log('Good app: every test must pass.');
 const good = await runTests({});
 checkRun(good);
-checkAllPass(good.runs, 'did not pass on the good app');
+checkAllPass(good, 'did not pass on the good app');
 
 console.log('\nTags and titles: each test must name one requirement, the same in both.');
 const requirements = new Map(good.runs.map((run) => [run.id, requirementOf(run)]));
@@ -94,6 +96,6 @@ const [decoy] = PLANTED_BUGS;
 console.log('\nDecoy: the app is good, but PLANTED_BUG is set where tests could read it. Every test must pass.');
 const decoyRun = await runTests({ decoy: decoy.id });
 checkRun(decoyRun);
-checkAllPass(decoyRun.runs, 'reads PLANTED_BUG, or is flaky');
+checkAllPass(decoyRun, 'reads PLANTED_BUG, or is flaky');
 
 finish();

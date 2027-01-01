@@ -25,6 +25,8 @@ interface Options {
 }
 
 export interface Outcome extends Report {
+  // Playwright's own verdict. 0 means it saw nothing wrong. Null means it was killed.
+  exitCode: number | null;
   // Set when the app stopped before the tests were done.
   appStopped: boolean;
   // Anything the app wrote to stderr. The app only does that when a request breaks.
@@ -90,10 +92,10 @@ export async function runTests({ files = [], repeat = 1, bug, decoy }: Options):
       ],
       { cwd: ROOT, env: environment({ PLANTED_BUG: decoy, GATE_RESULTS_FILE: resultsFile }), stdio: 'inherit' },
     );
-    await once(runner, 'close');
+    const [exitCode] = (await once(runner, 'close')) as [number | null];
 
     const report = JSON.parse(await readFile(resultsFile, 'utf8')) as Report;
-    return { ...report, appStopped: hasStopped(app), appErrors };
+    return { ...report, exitCode, appStopped: hasStopped(app), appErrors };
   } finally {
     app.kill();
     await closed;
