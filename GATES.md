@@ -6,8 +6,8 @@ A test written by an agent merges only when every blocking gate passes. Each gat
 
 | # | Gate | Passes when |
 |---|---|---|
-| 1 | Stable | Every new or changed test gives the same result 100 times in a row, with retries off. A skipped test fails. |
-| 2 | Catches the bug | Each test passes on the good app and catches at least one planted bug for its requirement, and every planted bug is caught by at least one test. Caught means a failed assertion, including one that ran out of waiting. A crash or a whole-test timeout does not count. A test whose tag or title is missing, or whose tag and title name different requirements, fails. |
+| 1 | Stable | Every new or changed test gives the same result 100 times in a row, with retries off. A skipped test fails. So does a test marked test.fail() that does not fail. |
+| 2 | Catches the bug | Each test passes on the good app and catches at least one planted bug for its requirement, and every planted bug is caught by at least one test. Caught means a failed assertion, including one that ran out of waiting. A crash or a whole-test timeout does not count. A failure in a test marked test.fail() does not count either. A test whose tag or title is missing, or whose tag and title name different requirements, fails. |
 | 3 | Coverage holds | Code coverage is not lower than on `main`. |
 | 4 | Traceable | Every test names a requirement in SPEC.md, and every requirement in the slice has a test. |
 | 5 | Not slower | No API call is more than 3% slower than on `main`. Reports only in version 1. |
