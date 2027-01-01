@@ -1,6 +1,7 @@
 // Gate 1: every new or changed test gives the same result 100 times in a row, with retries off.
 // The same result, not a pass: a test that always fails is stable.
 import { execFileSync } from 'node:child_process';
+import { describeResult } from './results-reporter.ts';
 import { ROOT, runTests } from './run-tests.ts';
 
 const RUNS = 100;
@@ -31,15 +32,20 @@ if (appStopped) problems.push(`The app stopped during the run, so the results do
 if (runs.length === 0) problems.push('No test ran.');
 
 for (const [id, repeats] of Map.groupBy(runs, (run) => run.id)) {
-  const byStatus = [...Map.groupBy(repeats, (run) => run.status)];
-  const summary = byStatus.map(([status, group]) => `${String(group.length)} ${status}`).join(', ');
+  const byResult = [...Map.groupBy(repeats, describeResult)];
+  const summary = byResult.map(([result, group]) => `${String(group.length)} ${result}`).join(', ');
   console.log(`  ${id}\n    ${summary}`);
   if (repeats.length !== RUNS) problems.push(`Ran ${String(repeats.length)} times, not ${String(RUNS)}: ${id}`);
   // A skipped test has no result to compare.
-  if (byStatus.some(([status]) => status === 'skipped' || status === 'interrupted')) {
+  if (repeats.some(({ status }) => status === 'skipped' || status === 'interrupted')) {
     problems.push(`Did not run every time (${summary}): ${id}`);
   }
-  if (byStatus.length > 1) {
+  // Playwright calls this a failure. A plain failing test is "unexpected" too, but that one is
+  // allowed: it says honestly that it fails, and it is stable.
+  if (repeats.some(({ status, outcome }) => status === 'passed' && outcome !== 'expected')) {
+    problems.push(`Marked test.fail() but did not fail (${summary}): ${id}`);
+  }
+  if (byResult.length > 1) {
     const example = repeats.find((run) => run.error !== '')?.error ?? '';
     problems.push(`Mixed results (${summary}): ${id}\n${example}`);
   }

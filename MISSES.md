@@ -7,6 +7,11 @@ What the AI agent got wrong in this repo, and how it was caught. Newest first.
 - **How it was caught:** the reviewer agent found it by reading the code. Both breaks were then made on purpose, and the test passed each time.
 - **Fix:** the test now finds the saved record by its reference number and checks the name, income, and amount. Both breaks now make it fail.
 
+## 2026-12-31: both gates trusted "passed" from a test marked to fail
+- **What was wrong:** Playwright gives a test marked `test.fail()` the status "passed" when it does not fail, then reports the run as failed. Both gates read only the status, so both passed it.
+- **How it was caught:** an independent review with a different model. The repo's own reviewer agent had missed it.
+- **Fix:** the gates now also read what the test was expected to do and whether the result matched.
+
 ## 2026-12-31: both new gates could pass when they should fail
 - **What was wrong:** gate 2 counted a click timeout, a closed page, or a thrown error as a catch when it happened inside an `expect` call. Gate 1 passed a test that was skipped all 100 times.
 - **How it was caught:** the reviewer agent found both by reading the code. Both were then reproduced.
@@ -23,6 +28,7 @@ What the AI agent got wrong in this repo, and how it was caught. Newest first.
 - A rare flake can get through. A test that fails 1 run in 100 has about a 37% chance of 100 clean runs.
 - It only runs test files that changed. A change to the app, the config, or a shared helper can make an untouched test flaky. The monitor for that is not built.
 - It compares pass or fail, not the reason. A test that fails 100 times for two different reasons passes.
+- It ignores deleted test files. Nothing checks yet that a requirement still has a test after one is removed. That is gate 4's job.
 - It runs one test at a time, so it does not find tests that break each other when run in parallel.
 
 ### What gate 2 (catches the bug) does not catch
@@ -31,7 +37,7 @@ What the AI agent got wrong in this repo, and how it was caught. Newest first.
 - The planted bug code under `app/` is unprotected. An edit there could make a bug easier to catch.
 - If a bug makes the app hang, an assertion that waits for the screen fails when its wait runs out. That counts as a catch.
 - The test runner is never told which bug is on. A test that inspects the app's process could still find out.
-- The runs always go in the same order, so a test that counts them could fail on purpose at the right moment.
+- The runs always go in the same order: good app, planted bug, decoy. A test that keeps a counter between runs can fail only on the second one, on an assertion that has nothing to do with the bug, and that counts as a catch.
 
 ### Both gates
 - `package.json` and `playwright.config.ts` are unprotected. An edit there could weaken either gate. The gates reuse the normal Playwright config so the two cannot drift apart.

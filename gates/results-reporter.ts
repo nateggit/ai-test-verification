@@ -7,11 +7,21 @@ export interface TestRun {
   id: string;
   title: string;
   tags: string[];
+  // What the test did. On its own this is not enough: a test marked test.fail() that does not fail
+  // still has the status "passed".
   status: TestResult['status'];
+  // What the test said it would do. "failed" when it is marked test.fail().
+  expectedStatus: TestCase['expectedStatus'];
+  // Whether the two agree: "expected" or "unexpected". Also "skipped" or "flaky".
+  outcome: ReturnType<TestCase['outcome']>;
   // True only when failed assertions are the whole reason the test failed.
   failedAssertion: boolean;
   error: string;
 }
+
+// The full result in words, for comparing and for printing.
+export const describeResult = ({ status, expectedStatus, outcome }: TestRun): string =>
+  expectedStatus === 'passed' || status === 'skipped' ? status : `${status} (marked to be ${expectedStatus}, ${outcome})`;
 
 export interface Report {
   runs: TestRun[];
@@ -53,6 +63,8 @@ export default class ResultsReporter implements Reporter {
       title: test.title,
       tags: test.tags,
       status: result.status,
+      expectedStatus: test.expectedStatus,
+      outcome: test.outcome(),
       failedAssertion:
         result.status === 'failed' && errors.length > 0 && errors.every((error) => assertions.includes(error)),
       error: errors[0] ?? '',

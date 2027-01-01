@@ -1,7 +1,7 @@
 // Gate 2: each test passes on the good app and catches a planted bug for its requirement,
 // and every planted bug is caught. Caught means a failed assertion, not a crash or a timeout.
 import { PLANTED_BUGS } from './planted-bugs.ts';
-import type { TestRun } from './results-reporter.ts';
+import { describeResult, type TestRun } from './results-reporter.ts';
 import { type Outcome, runTests } from './run-tests.ts';
 
 const problems: string[] = [];
@@ -26,8 +26,8 @@ function checkRun({ errors, appStopped, appErrors }: Outcome): boolean {
 function checkAllPass(runs: TestRun[], why: string): void {
   if (runs.length === 0) report('no test ran.');
   for (const run of runs) {
-    if (run.status === 'passed') console.log(`  passed: ${run.id}`);
-    else report(`${why} (${run.status}): ${run.id}\n${run.error}`);
+    if (run.status === 'passed' && run.outcome === 'expected') console.log(`  passed: ${run.id}`);
+    else report(`${why} (${describeResult(run)}): ${run.id}\n${run.error}`);
   }
 }
 
@@ -69,12 +69,14 @@ for (const bug of PLANTED_BUGS) {
   const counts = checkRun(outcome);
   let caught = false;
   for (const run of outcome.runs.filter(({ id }) => requirements.get(id) === bug.requirement)) {
-    if (counts && run.failedAssertion) {
+    // A test marked test.fail() says its own failure is fine, so that failure is not a catch.
+    if (counts && run.failedAssertion && run.expectedStatus === 'passed') {
       caught = true;
       testsThatCaught.add(run.id);
       console.log(`  caught: ${run.id}\n${run.error}`);
     } else {
-      const reason = run.status === 'failed' ? 'failed, but not cleanly on an assertion' : run.status;
+      const plainFailure = run.status === 'failed' && run.expectedStatus === 'passed';
+      const reason = plainFailure ? 'failed, but not cleanly on an assertion' : describeResult(run);
       console.log(`  not caught (${reason}): ${run.id}`);
     }
   }
